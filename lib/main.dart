@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:mdark/features/auth/login_page.dart';
+import 'package:mdark/features/auth/pages/login_page.dart';
 
 void main() {
   runApp(const MyApp());

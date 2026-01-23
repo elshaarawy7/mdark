@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
+import 'package:mdark/core/const/app_colors.dart';
 
 class LogoApp extends StatelessWidget {
   const LogoApp({Key? key}) : super(key: key);
@@ -11,7 +12,7 @@ class LogoApp extends StatelessWidget {
       style: GoogleFonts.amiriQuran(
         fontSize: 60,
         fontWeight: FontWeight.bold,
-        color: Colors.white,
+        color: AppColors.accent
       ),
     );
   }
