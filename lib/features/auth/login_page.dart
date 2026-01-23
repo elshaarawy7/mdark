@@ -1,5 +1,8 @@
 import 'package:flutter/material.dart';
+import 'package:gap/gap.dart';
 import 'package:google_fonts/google_fonts.dart';
+import 'package:mdark/core/const/app_colors.dart';
+import 'package:mdark/core/const/logo_app.dart';
 import 'signup_page.dart';
 
 class LoginPage extends StatefulWidget {
@@ -43,6 +46,7 @@ class _LoginPageState extends State<LoginPage> {
     return Directionality(
       textDirection: TextDirection.rtl,
       child: Scaffold(
+        backgroundColor:AppColors.primary,
         body: Container(
           width: double.infinity,
           height: double.infinity,
@@ -65,18 +69,11 @@ class _LoginPageState extends State<LoginPage> {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
-                    const SizedBox(height: 40),
+                    Gap(40) ,
 
                     // App logo/name
                     Center(
-                      child: Text(
-                        'مدرك',
-                        style: GoogleFonts.amiriQuran(
-                          fontSize: 60,
-                          fontWeight: FontWeight.bold,
-                          color: const Color(0xFF8B6914),
-                        ),
-                      ),
+                      child: LogoApp() ,
                     ),
 
                     const SizedBox(height: 10),
