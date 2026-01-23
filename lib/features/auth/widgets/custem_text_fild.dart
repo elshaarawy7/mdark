@@ -48,17 +48,7 @@ class CustemTextField extends StatelessWidget {
           borderSide: const BorderSide(color: Colors.red),
         ),
       ),
-      validator:
-          validator ??
-          (value) {
-            if (value == null || value.isEmpty) {
-              return 'يرجى إدخال البريد الإلكتروني';
-            }
-            if (!value.contains('@')) {
-              return 'يرجى إدخال بريد إلكتروني صحيح';
-            }
-            return null;
-          },
+      validator:  validator ,
     );
   }
 }

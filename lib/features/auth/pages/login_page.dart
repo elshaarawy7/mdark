@@ -3,7 +3,10 @@ import 'package:gap/gap.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:mdark/core/const/app_colors.dart';
 import 'package:mdark/core/const/logo_app.dart';
+import 'package:mdark/core/utils/go_router.dart';
+import 'package:mdark/features/auth/widgets/custem_batton_auth.dart';
 import 'package:mdark/features/auth/widgets/custem_text_fild.dart';
+import 'package:mdark/features/home/pages/home_page.dart';
 
 import 'signup_page.dart';
 
@@ -25,22 +28,6 @@ class _LoginPageState extends State<LoginPage> {
     _emailController.dispose();
     _passwordController.dispose();
     super.dispose();
-  }
-
-  void _handleLogin() {
-    if (_formKey.currentState!.validate()) {
-      // TODO: Implement login logic
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(
-          content: Text(
-            'جاري تسجيل الدخول...',
-            style: GoogleFonts.cairo(),
-            textAlign: TextAlign.right,
-          ),
-          backgroundColor: const Color(0xFFD4AF37),
-        ),
-      );
-    }
   }
 
   @override
@@ -105,6 +92,17 @@ class _LoginPageState extends State<LoginPage> {
                     hintText: "Email",
                     icon: Icon(Icons.email),
                     controller: _emailController,
+                    validator: (value) {
+                      if (value == null || value.isEmpty) {
+                        return 'يرجى إدخال البريد الإلكتروني';
+                      } 
+
+                      else if (!value.contains('@') || !value.contains('.')) {
+                        return 'يرجى إدخال البريد الإلكتروني صحيح';
+                      }
+                     
+                      return null;
+                    },
                   ),
                   Gap(20),
 
@@ -113,6 +111,17 @@ class _LoginPageState extends State<LoginPage> {
                     hintText: "password",
                     icon: Icon(Icons.lock),
                     controller: _passwordController,
+                    validator: (value) {
+                      if (value == null || value.isEmpty) {
+                        return 'يرجى إدخال كلمة المرور';
+                      } 
+
+                      else if (value.length < 6) {
+                        return 'يرجى إدخال كلمة المرور صحيح';
+                      }
+                     
+                      return null;
+                    },
                   ),
 
                   Gap(10),
@@ -127,37 +136,44 @@ class _LoginPageState extends State<LoginPage> {
                       child: Text(
                         'هل نسيت كلمة المرور؟',
                         style: GoogleFonts.cairo(
-                          color: const Color(0xFF8B6914),
+                          color: Colors.grey[600],
                           fontWeight: FontWeight.w500,
                         ),
                       ),
                     ),
                   ),
 
-                  const SizedBox(height: 30),
+                  Gap(30),
 
                   // Login button
-                  ElevatedButton(
-                    onPressed: _handleLogin,
-                    style: ElevatedButton.styleFrom(
-                      backgroundColor: const Color(0xFFD4AF37),
-                      foregroundColor: Colors.white,
-                      padding: const EdgeInsets.symmetric(vertical: 16),
-                      shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(15),
-                      ),
-                      elevation: 3,
-                    ),
-                    child: Text(
-                      'تسجيل الدخول',
-                      style: GoogleFonts.cairo(
-                        fontSize: 18,
-                        fontWeight: FontWeight.bold,
-                      ),
-                    ),
+                  CustemBatton_auth(
+                    onPressed: () {
+                      if (_formKey.currentState!.validate()) {
+                         
+                        ScaffoldMessenger.of(context).showSnackBar(
+                          SnackBar(
+                            content: Text(
+                              'جاري تسجيل الدخول...',
+                              style: TextStyle(
+                                color: AppColors.primary,
+                                fontSize: 16,
+                                fontWeight: FontWeight.bold,
+                              ),
+                              textAlign: TextAlign.right,
+                            ),
+                            backgroundColor: AppColors.accent,
+                          ),
+                        );
+                        Navigator.of(context).push(
+                          MaterialPageRoute(
+                            builder: (context) => const HomePage(),
+                          ),
+                        );
+                      }
+                    },
                   ),
 
-                  const SizedBox(height: 30),
+                  Gap(30),
 
                   // Sign up link
                   Row(
@@ -174,7 +190,7 @@ class _LoginPageState extends State<LoginPage> {
                         child: Text(
                           'إنشاء حساب جديد',
                           style: GoogleFonts.cairo(
-                            color: const Color(0xFF8B6914),
+                            color: AppColors.accent,
                             fontWeight: FontWeight.bold,
                             fontSize: 16,
                           ),
