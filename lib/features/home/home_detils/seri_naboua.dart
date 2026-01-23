@@ -1,18 +1,12 @@
 import 'package:flutter/material.dart';
-import 'package:gap/gap.dart';
-import 'package:google_fonts/google_fonts.dart';
 import 'package:mdark/core/const/app_colors.dart';
-import 'package:mdark/core/data/books_data.dart';
+import 'package:mdark/features/home/widgets/custem_book_card.dart';
 
 class SeriNaboua extends StatelessWidget {
   const SeriNaboua({super.key});
 
-  static const String _title = 'السيرة النبوية';
-
   @override
   Widget build(BuildContext context) {
-    final books = BooksData.getBooksBySection(_title);
-
     return Directionality(
       textDirection: TextDirection.rtl,
       child: Scaffold(
@@ -24,9 +18,9 @@ class SeriNaboua extends StatelessWidget {
             icon: const Icon(Icons.arrow_forward, color: AppColors.accent),
             onPressed: () => Navigator.of(context).pop(),
           ),
-          title: Text(
-            _title,
-            style: GoogleFonts.cairo(
+          title: const Text(
+            'السيرة النبوية',
+            style: TextStyle(
               fontSize: 24,
               fontWeight: FontWeight.bold,
               color: AppColors.accent,
@@ -34,16 +28,17 @@ class SeriNaboua extends StatelessWidget {
           ),
           centerTitle: true,
         ),
-        body: SafeArea(
-          child: SingleChildScrollView(
-            padding: const EdgeInsets.symmetric(horizontal: 20.0, vertical: 16.0),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                const Gap(10),
-                
-              ],
-            ),
+        body: Padding(
+          padding: EdgeInsets.symmetric(horizontal: 12),
+          child: Column(
+            children: [
+              CystemBookCard(
+                title: 'الرحيق المختوم ',
+                author: 'السيرة النبوية',
+                coverUrl: 'https://share.google/I6zU1p7CymEtpw78d',
+                onRead: () {},
+              ),
+            ],
           ),
         ),
       ),

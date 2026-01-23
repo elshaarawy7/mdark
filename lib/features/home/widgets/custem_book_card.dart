@@ -2,13 +2,13 @@ import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:mdark/core/const/app_colors.dart';
 
-class BookCard extends StatelessWidget {
+class CystemBookCard extends StatelessWidget {
   final String title;
   final String author;
   final String coverUrl;
   final VoidCallback onRead;
 
-  const BookCard({
+  const CystemBookCard({
     super.key,
     required this.title,
     required this.author,
@@ -21,9 +21,7 @@ class BookCard extends StatelessWidget {
     return Card(
       elevation: 3,
       margin: const EdgeInsets.symmetric(vertical: 8),
-      shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(14),
-      ),
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
       child: Padding(
         padding: const EdgeInsets.all(12),
         child: Row(
@@ -68,10 +66,7 @@ class BookCard extends StatelessWidget {
                   Text(
                     author,
                     textAlign: TextAlign.right,
-                    style: GoogleFonts.cairo(
-                      fontSize: 13,
-                      color: Colors.grey,
-                    ),
+                    style: GoogleFonts.cairo(fontSize: 13, color: Colors.grey),
                   ),
                   const SizedBox(height: 10),
 
@@ -85,9 +80,12 @@ class BookCard extends StatelessWidget {
                           borderRadius: BorderRadius.circular(8),
                         ),
                       ),
-                      child: const Text('اقرأ'),
+                      child: const Text(
+                        "اقراء الان ",
+                        style: TextStyle(color: AppColors.accent),
+                      ),
                     ),
-                  )
+                  ),
                 ],
               ),
             ),
