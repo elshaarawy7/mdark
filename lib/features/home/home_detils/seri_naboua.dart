@@ -1,9 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:mdark/core/const/app_colors.dart';
+import 'package:mdark/core/links/sera_naboua_boks.dart';
+import 'package:mdark/features/home/widgets/book_read_page.dart';
 import 'package:mdark/features/home/widgets/custem_book_card.dart';
 
 class SeriNaboua extends StatelessWidget {
-  const SeriNaboua({super.key});
+  SeriNaboua({super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -28,18 +30,11 @@ class SeriNaboua extends StatelessWidget {
           ),
           centerTitle: true,
         ),
-        body: Padding(
-          padding: EdgeInsets.symmetric(horizontal: 12),
-          child: Column(
-            children: [
-              CystemBookCard(
-                title: 'الرحيق المختوم ',
-                author: 'السيرة النبوية',
-                coverUrl: 'https://share.google/I6zU1p7CymEtpw78d',
-                onRead: () {},
-              ),
-            ],
-          ),
+        body: ListView.builder(
+          itemCount: books.length,
+          itemBuilder: (context, index) {
+            return books[index];
+          },
         ),
       ),
     );

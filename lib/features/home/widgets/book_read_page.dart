@@ -1,16 +1,12 @@
 import 'package:flutter/material.dart';
-import 'package:webview_flutter/webview_flutter.dart';
 import 'package:mdark/core/const/app_colors.dart';
+import 'package:webview_flutter/webview_flutter.dart';
 
 class BookReaderPage extends StatefulWidget {
   final String bookUrl;
   final String title;
 
-  const BookReaderPage({
-    super.key,
-    required this.bookUrl,
-    required this.title,
-  });
+  const BookReaderPage({super.key, required this.bookUrl, required this.title});
 
   @override
   State<BookReaderPage> createState() => _BookReaderPageState();
@@ -32,7 +28,7 @@ class _BookReaderPageState extends State<BookReaderPage> {
     return Scaffold(
       appBar: AppBar(
         title: Text(widget.title),
-        backgroundColor: AppColors.primary,
+        backgroundColor: AppColors.accent,
       ),
       body: WebViewWidget(controller: controller),
     );
