@@ -19,7 +19,6 @@ class HomePage extends StatelessWidget {
     return Directionality(
       textDirection: TextDirection.rtl,
       child: Scaffold(
-        backgroundColor: AppColors.primary,
         body: SafeArea(
           child: SingleChildScrollView(
             padding: const EdgeInsets.all(20.0),
@@ -110,7 +109,7 @@ class HomePage extends StatelessWidget {
                   icon: Icons.landscape,
                   onTap: () {
                     Navigator.of(context).push(
-                      MaterialPageRoute(builder: (context) => const D_Osmnea()),
+                      MaterialPageRoute(builder: (context) => DOsmnea()),
                     );
                   },
                 ),

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:mdark/core/const/app_colors.dart';
 import 'package:mdark/splash_page.dart';
 
 void main() {
@@ -10,6 +11,10 @@ class MyApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return MaterialApp(debugShowCheckedModeBanner: false, home: SplashPage());
+    return MaterialApp(
+      theme: ThemeData(scaffoldBackgroundColor: AppColors.primary),
+      debugShowCheckedModeBanner: false,
+      home: SplashPage(),
+    );
   }
 }
