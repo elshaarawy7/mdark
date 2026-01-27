@@ -8,7 +8,7 @@ class SeriNaboua extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final books = getSeraNabouaBooks(context);
+    final s_naboua_books = getSeraNabouaBooks(context);
     return Directionality(
       textDirection: TextDirection.rtl,
       child: Scaffold(
@@ -34,12 +34,12 @@ class SeriNaboua extends StatelessWidget {
         body: Padding(
           padding: const EdgeInsets.symmetric(horizontal: 20),
           child: ListView.builder(
-            itemCount: books.length,
+            itemCount: s_naboua_books.length,
 
             itemBuilder: (context, index) {
               return Padding(
                 padding: EdgeInsets.symmetric(vertical: 12),
-                child: books[index],
+                child: s_naboua_books[index],
               );
             },
           ),

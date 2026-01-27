@@ -8,7 +8,8 @@ List<CystemBookCard> getSeraNabouaBooks(BuildContext context) {
     CystemBookCard(
       title: 'الرحيق المختوم',
       author: 'صفي الرحمن المباركفوري',
-      coverUrl: 'https://example.com/raheeq.jpg',
+      coverUrl:
+          'https://upload.wikimedia.org/wikipedia/ar/8/87/Al-Raheeq_Al-Makhtum_cover.jpg',
       onRead: () {
         Navigator.of(context).push(
           MaterialPageRoute(
@@ -23,7 +24,8 @@ List<CystemBookCard> getSeraNabouaBooks(BuildContext context) {
     CystemBookCard(
       title: 'فقه السيرة',
       author: 'محمد الغزالي',
-      coverUrl: 'https://example.com/fiqh.jpg',
+      coverUrl:
+          'https://images-na.ssl-images-amazon.com/images/S/compressed.photo.goodreads.com/books/1360181747l/6683526.jpg',
       onRead: () {
         Navigator.of(context).push(
           MaterialPageRoute(
@@ -38,7 +40,8 @@ List<CystemBookCard> getSeraNabouaBooks(BuildContext context) {
     CystemBookCard(
       title: 'السيرة النبوية',
       author: 'ابن هشام',
-      coverUrl: 'https://example.com/ibn_hisham.jpg',
+      coverUrl:
+          'https://images-na.ssl-images-amazon.com/images/S/compressed.photo.goodreads.com/books/1446738012l/27418725.jpg',
       onRead: () {
         Navigator.of(context).push(
           MaterialPageRoute(
@@ -53,7 +56,8 @@ List<CystemBookCard> getSeraNabouaBooks(BuildContext context) {
     CystemBookCard(
       title: 'زاد المعاد في هدي خير العباد',
       author: 'ابن قيم الجوزية',
-      coverUrl: 'https://example.com/zad.jpg',
+      coverUrl:
+          'https://images-na.ssl-images-amazon.com/images/S/compressed.photo.goodreads.com/books/1349543162l/16065509.jpg',
       onRead: () {
         Navigator.of(context).push(
           MaterialPageRoute(
@@ -68,7 +72,8 @@ List<CystemBookCard> getSeraNabouaBooks(BuildContext context) {
     CystemBookCard(
       title: 'نور اليقين في سيرة سيد المرسلين',
       author: 'محمد الخضري بك',
-      coverUrl: 'https://example.com/noor.jpg',
+      coverUrl:
+          'https://images-na.ssl-images-amazon.com/images/S/compressed.photo.goodreads.com/books/1376822294l/18324495.jpg',
       onRead: () {
         Navigator.of(context).push(
           MaterialPageRoute(
@@ -83,7 +88,8 @@ List<CystemBookCard> getSeraNabouaBooks(BuildContext context) {
     CystemBookCard(
       title: 'السيرة النبوية الصحيحة',
       author: 'أكرم ضياء العمري',
-      coverUrl: 'https://example.com/sahiha.jpg',
+      coverUrl:
+          'https://images-na.ssl-images-amazon.com/images/S/compressed.photo.goodreads.com/books/1454580554l/28811800.jpg',
       onRead: () {
         Navigator.of(context).push(
           MaterialPageRoute(
